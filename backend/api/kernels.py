@@ -24,6 +24,20 @@ class SincKernel:
         return np.sinc(self.a * (x - y.T)**2)
 
 
+class MinimumKernel:
+    def compute(self, x, y):
+        return(np.minimum(x, y.T))
+
+
+class LaplaceKernel:
+    def __init__(self, gamma = 1):
+        self.gamma = gamma
+
+    def compute(self, x, y):
+        z = np.exp(-self.gamma * np.absolute(np.subtract.outer(x, y)))
+        return z.reshape(len(x), len(y))
+
+
 class LinearKernel:
     def compute(self, x, y):
         return np.dot(x, y.T)
