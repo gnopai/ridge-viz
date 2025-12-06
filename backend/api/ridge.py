@@ -7,12 +7,10 @@ class RidgeModel:
         self.lamb = lamb
         self.train_x = train_x
 
-        # do the fitting here
+        # do the fitting here for now, but maybe introduce a fit(x, y) later
         K = self.kernel.compute(train_x, train_x)
         n = len(train_x)
-        # TODO there's more efficient ways to do this
-        inverse = np.linalg.inv(K + n * self.lamb * np.identity(n))
-        self.alphas = np.linalg.matmul(inverse, train_y)
+        self.alphas = np.linalg.solve(K + n * self.lamb * np.identity(n), train_y)
 
 
     def predict(self, xs):
