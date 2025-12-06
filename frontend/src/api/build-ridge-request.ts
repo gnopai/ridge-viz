@@ -16,7 +16,7 @@ export const buildRidgeRequest = ({ kernel, kernelParamRange, lambdaParamRange, 
 
 const expandParamRange = (paramRange: ParamRange) => {
   if (paramRange.count === 1) {
-    return [paramRange.start];
+    return paramRange.type === 'linear' ? [paramRange.start] : [10 ** paramRange.start];
   }
   return paramRange.type === 'linear' ? buildLinearList(paramRange) : buildLogList(paramRange);
 };
