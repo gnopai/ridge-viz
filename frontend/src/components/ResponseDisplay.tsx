@@ -4,11 +4,11 @@ import { Plot } from './Plot';
 import type { RidgeResponse, RidgeResult } from '../types';
 import { PlotSelector } from './PlotSelector';
 
-export interface MultiPlotProps {
+export interface ResponseDisplayProps {
   ridgeResponse: RidgeResponse | null;
 }
 
-export const MultiPlot: FC<MultiPlotProps> = ({ ridgeResponse }) => {
+export const ResponseDisplay: FC<ResponseDisplayProps> = ({ ridgeResponse }) => {
   const [currentResult, setCurrentResult] = useState<RidgeResult | null>(null);
   const [showProcess, setShowProcess] = useState<boolean>(false);
   const [showModel, setShowModel] = useState<boolean>(false);

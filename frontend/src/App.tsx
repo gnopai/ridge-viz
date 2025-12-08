@@ -5,7 +5,7 @@ import { getKernelConfigs } from './api/get-kernel-configs';
 import { buildRidgeRequest } from './api/build-ridge-request';
 import type { KernelConfig, RidgeResponse, RidgeForm } from './types';
 import { InputForm } from './components/InputForm';
-import { MultiPlot } from './components/MultiPlot';
+import { ResponseDisplay } from './components/ResponseDisplay';
 
 function App() {
   const [ridgeResponse, setRidgeResponse] = useState<RidgeResponse | null>(null);
@@ -40,7 +40,7 @@ function App() {
       <div className="flex flex-col items-center p-8">
         <h1 className="text-3xl font-bold">Ridge Viz</h1>
         <div className="flex flex-col items-center border-1 border-psu-light mx-20 my-10 p-8">
-          <MultiPlot ridgeResponse={ridgeResponse} />
+          <ResponseDisplay ridgeResponse={ridgeResponse} />
           <InputForm kernelConfigs={kernelConfigs} onSubmit={onSubmit} className="mt-2" />
         </div>
       </div>
