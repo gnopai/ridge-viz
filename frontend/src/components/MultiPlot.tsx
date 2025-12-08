@@ -1,18 +1,24 @@
-import { useState, type FC } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import Switch from 'react-switch';
 import { Plot } from './Plot';
-import type { RidgeResult } from '../types';
+import type { RidgeResponse, RidgeResult } from '../types';
+import { PlotSelector } from './PlotSelector';
 
 export interface MultiPlotProps {
-  title: string;
-  ridgeResult: RidgeResult | null;
+  ridgeResponse: RidgeResponse | null;
 }
 
-export const MultiPlot: FC<MultiPlotProps> = ({ title, ridgeResult }) => {
+export const MultiPlot: FC<MultiPlotProps> = ({ ridgeResponse }) => {
+  const [currentResult, setCurrentResult] = useState<RidgeResult | null>(null);
   const [showProcess, setShowProcess] = useState<boolean>(false);
   const [showModel, setShowModel] = useState<boolean>(false);
 
-  const { ridgeFullPlot, ridgeProcessPlot, ridgeModelPlot, ridgeSamplesPlot } = ridgeResult || {};
+  useEffect(() => {
+    setCurrentResult(ridgeResponse?.results?.[0] || null);
+    // TODO PlotSelector doesn't currently know about this
+  }, [ridgeResponse]);
+
+  const { ridgeFullPlot, ridgeProcessPlot, ridgeModelPlot, ridgeSamplesPlot } = currentResult || {};
   const plot =
     showProcess && showModel
       ? ridgeFullPlot
@@ -22,19 +28,23 @@ export const MultiPlot: FC<MultiPlotProps> = ({ title, ridgeResult }) => {
           ? ridgeModelPlot
           : ridgeSamplesPlot;
 
+  const mseSubtitle = currentResult?.runs ? `(${currentResult?.runs} runs)` : '';
+
   return (
-    <div>
-      <Plot title={title} imgSrc={plot} />
-      <div className="flex flex-row">
-        <label>
-          <span>Process</span>
+    <div className="grid grid-cols-2 mb-4">
+      <Plot title="Sample Ridge Regression" imgSrc={plot} />
+      <Plot title={`Model MSE Breakdown ${mseSubtitle}`} imgSrc={currentResult?.msePlot} />
+      <div className="flex flex-row justify-center items-center">
+        <label className="block">
+          <span className="text-sm relative bottom-2 pr-2">Process</span>
           <Switch onChange={(checked) => setShowProcess(checked)} checked={showProcess} />
         </label>
-        <label>
-          <span>Model</span>
+        <label className="block ml-6 ">
+          <span className="text-sm relative bottom-2 pr-2">Model</span>
           <Switch onChange={(checked) => setShowModel(checked)} checked={showModel} />
         </label>
       </div>
+      <PlotSelector results={ridgeResponse?.results} onSelect={setCurrentResult} />
     </div>
   );
 };

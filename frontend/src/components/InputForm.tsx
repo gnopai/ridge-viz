@@ -9,13 +9,17 @@ const defaultRange = (value: number | null): ParamRange | null => {
   return { start: value, end: value, count: 1, type: 'linear' };
 };
 
+const ParamLabel: FC<{ label?: string | null }> = ({ label }) => (
+  <div className="text-m self-center pr-2">{label? `${label}:` : ''}</div>
+);
+
 export interface InputFormProps {
   kernelConfigs: KernelConfig[];
   onSubmit: (form: RidgeForm) => void;
   className?: string;
 }
 
-export const InputForm: FC<InputFormProps> = ({ kernelConfigs, onSubmit, className }) => {
+export const InputForm: FC<InputFormProps> = ({ kernelConfigs, onSubmit, className = '' }) => {
   const [kernel, setKernel] = useState<KernelConfig | null>(null);
   const [kernelParamRange, setKernelParamRange] = useState<ParamRange | null>(null);
   const [lambdaParamRange, setlambdaParamRange] = useState<ParamRange>(defaultRange(1) as ParamRange);
@@ -37,10 +41,11 @@ export const InputForm: FC<InputFormProps> = ({ kernelConfigs, onSubmit, classNa
   }, [kernelConfigs]);
 
   return (
-    <div className={`flex flex-row items-center justify-center border-1 rounded-sm border-gray-300 p-4 ${className || ''}`}>
-      <div className="grid grid-cols-3 gap-4 justify-center items-center">
+    <div className={`flex flex-row items-center justify-center border-1 rounded-sm border-gray-300 py-4 px-12 ${className}`}>
+      <div className="grid grid-cols-[2fr_65px_2fr_1fr] gap-4 justify-center items-center">
         <KernelSelector kernelConfigs={kernelConfigs} onSelectKernel={switchKernel} />
-        <ParamRangeSelector label={kernel?.paramName} paramRange={kernelParamRange} onChange={setKernelParamRange} />
+        <ParamLabel label={kernel?.paramName}/>
+        <ParamRangeSelector paramRange={kernelParamRange} onChange={setKernelParamRange} />
         <button
           className="row-span-2 min-w-24 h-9 ml-8 py-1 px-2 border-2 border-gray-300 text-gray-600 rounded cursor-pointer"
           onClick={onFormSubmit}
@@ -48,6 +53,7 @@ export const InputForm: FC<InputFormProps> = ({ kernelConfigs, onSubmit, classNa
           Submit
         </button>
         <NumericInput label="simulations per model" value={runs} onChange={setRuns} />
+        <ParamLabel label="lambda"/>
         <ParamRangeSelector label="lambda" paramRange={lambdaParamRange} onChange={setlambdaParamRange} />
       </div>
     </div>
