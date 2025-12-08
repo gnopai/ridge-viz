@@ -1,22 +1,25 @@
 import { useEffect, useState, type FC } from 'react';
 import Switch from 'react-switch';
 import { Plot } from './Plot';
-import type { RidgeResponse, RidgeResult } from '../types';
+import type { RidgeResponse } from '../types';
 import { PlotSelector } from './PlotSelector';
+import { isNil } from 'lodash';
 
 export interface ResponseDisplayProps {
   ridgeResponse: RidgeResponse | null;
 }
 
 export const ResponseDisplay: FC<ResponseDisplayProps> = ({ ridgeResponse }) => {
-  const [currentResult, setCurrentResult] = useState<RidgeResult | null>(null);
+  const [currentResultIndex, setCurrentResultIndex] = useState<number | null>(null);
   const [showProcess, setShowProcess] = useState<boolean>(false);
   const [showModel, setShowModel] = useState<boolean>(false);
 
   useEffect(() => {
-    setCurrentResult(ridgeResponse?.results?.[0] || null);
-    // TODO PlotSelector doesn't currently know about this
+    setCurrentResultIndex(ridgeResponse?.results?.length ? 0 : null);
   }, [ridgeResponse]);
+
+  const currentResult =
+    ridgeResponse?.results?.length && !isNil(currentResultIndex) ? ridgeResponse.results[currentResultIndex] : null;
 
   const { ridgeFullPlot, ridgeProcessPlot, ridgeModelPlot, ridgeSamplesPlot } = currentResult || {};
   const plot =
@@ -44,7 +47,11 @@ export const ResponseDisplay: FC<ResponseDisplayProps> = ({ ridgeResponse }) => 
           <Switch onChange={(checked) => setShowModel(checked)} checked={showModel} />
         </label>
       </div>
-      <PlotSelector results={ridgeResponse?.results} onSelect={setCurrentResult} />
+      <PlotSelector
+        results={ridgeResponse?.results}
+        onSelect={setCurrentResultIndex}
+        selectedIndex={currentResultIndex}
+      />
     </div>
   );
 };
