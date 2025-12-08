@@ -17,7 +17,7 @@ class GaussianKernel:
 
 
 class SincKernel:
-    def __init__(self, a = 1/np.pi):
+    def __init__(self, a = 1):
         self.a = a
 
     def compute(self, x, y):
