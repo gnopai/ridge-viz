@@ -32,9 +32,13 @@ def ridge_regression():
     n = dataset.length()
 
     ridge_x = np.linspace(0, n, 1000)
-    ridge_results = [_run_single_config(config, dataset, data_process, ridge_x) for config in ridge_configs]
 
-    return jsonify({'message': 'OK', 'results': ridge_results})
+    try:
+        ridge_results = [_run_single_config(config, dataset, data_process, ridge_x) for config in ridge_configs]
+        return jsonify({'message': 'OK', 'results': ridge_results})
+    except Exception as e:
+        error = jsonify({'error': e.args[0], 'message': 'Model fit failed'})
+        return make_response(error, 500)
 
 
 def _run_single_config(config, dataset, data_process, ridge_x):

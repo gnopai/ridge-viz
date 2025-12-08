@@ -1,6 +1,7 @@
 export interface RidgeResponse {
   results: RidgeResult[];
   message: string;
+  error?: string;
 }
 
 export interface RidgeConfig {
