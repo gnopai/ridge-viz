@@ -4,7 +4,8 @@ import { isNil } from 'lodash';
 
 export interface PlotSelectorProps {
   results?: RidgeResult[];
-  onSelect: (result: RidgeResult) => void;
+  selectedIndex: number | null;
+  onSelect: (index: number) => void;
 }
 
 const formatItem = (label?: string | null, value?: number | null) => {
@@ -12,7 +13,7 @@ const formatItem = (label?: string | null, value?: number | null) => {
   return `${label} = ${value.toPrecision(4)}`;
 };
 
-export const PlotSelector: FC<PlotSelectorProps> = ({ results, onSelect }) => {
+export const PlotSelector: FC<PlotSelectorProps> = ({ results, selectedIndex, onSelect }) => {
   if (!results?.length) return null;
 
   const options = results.map((result, i) => {
@@ -33,10 +34,10 @@ export const PlotSelector: FC<PlotSelectorProps> = ({ results, onSelect }) => {
   return (
     <select
       className="max-h-[50px] max-w-fit p-2 text-lg mr-2.5 border-1 border-bg-psu-light rounded"
-      onChange={(e) => onSelect(results[parseInt(e.target.value)])}
+      onChange={(e) => onSelect(parseInt(e.target.value))}
     >
       {options.map(({ key, value, label }) => (
-        <option key={key} value={value}>
+        <option key={key} value={value} selected={value === selectedIndex}>
           {label}
         </option>
       ))}
