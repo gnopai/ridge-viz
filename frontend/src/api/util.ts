@@ -4,8 +4,10 @@ export const staticHeaders = {
 };
 
 export const handleResponse = async <T>(response: Response): Promise<T> => {
-  if (response.ok) {
-    return response.json();
+  const json = await response.json();
+  if (!response.ok) {
+    const error = json?.error ?? 'Unknown error';
+    throw new Error(`Request failed: ${error}`);
   }
-  throw new Error('Backend request failed');
+  return json;
 }
