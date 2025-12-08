@@ -39,7 +39,7 @@ function App() {
     <>
       <div className="flex flex-col items-center p-8">
         <h1 className="text-3xl font-bold">Ridge Viz</h1>
-        <div className="flex flex-col items-center border-1 border-gray-300 mx-20 my-10 p-8">
+        <div className="flex flex-col items-center border-1 border-psu-light mx-20 my-10 p-8">
           <MultiPlot ridgeResponse={ridgeResponse} />
           <InputForm kernelConfigs={kernelConfigs} onSubmit={onSubmit} className="mt-2" />
         </div>

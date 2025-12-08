@@ -41,13 +41,13 @@ export const InputForm: FC<InputFormProps> = ({ kernelConfigs, onSubmit, classNa
   }, [kernelConfigs]);
 
   return (
-    <div className={`flex flex-row items-center justify-center border-1 rounded-sm border-gray-300 py-4 px-12 ${className}`}>
+    <div className={`flex flex-row items-center justify-center border-1 rounded-sm border-psu-light py-4 px-12 ${className}`}>
       <div className="grid grid-cols-[2fr_65px_2fr_1fr] gap-4 justify-center items-center">
         <KernelSelector kernelConfigs={kernelConfigs} onSelectKernel={switchKernel} />
         <ParamLabel label={kernel?.paramName}/>
         <ParamRangeSelector paramRange={kernelParamRange} onChange={setKernelParamRange} />
         <button
-          className="row-span-2 min-w-24 h-9 ml-8 py-1 px-2 border-2 border-gray-300 text-gray-600 rounded cursor-pointer"
+          className="row-span-2 min-w-24 h-9 ml-8 py-1 px-2 bg-psu-light hover:bg-psu-dark text-white rounded cursor-pointer"
           onClick={onFormSubmit}
         >
           Submit

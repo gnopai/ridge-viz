@@ -32,7 +32,7 @@ export const PlotSelector: FC<PlotSelectorProps> = ({ results, onSelect }) => {
 
   return (
     <select
-      className="max-h-[50px] max-w-fit p-2 text-lg mr-2.5 border-2 border-bg-gray-500 rounded"
+      className="max-h-[50px] max-w-fit p-2 text-lg mr-2.5 border-1 border-bg-psu-light rounded"
       onChange={(e) => onSelect(results[parseInt(e.target.value)])}
     >
       {options.map(({ key, value, label }) => (

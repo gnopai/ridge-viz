@@ -17,7 +17,7 @@ export const KernelSelector: FC<KernelSelectorProps> = ({ kernelConfigs, onSelec
 
   return (
     <select
-      className="p-2 text-lg mr-2.5 border-2 border-bg-gray-500 rounded"
+      className="p-2 text-lg mr-2.5 border-1 border-bg-psu-light rounded"
       onChange={(e) => onSelect(e.target.value)}
     >
       {kernelNames.map((kernel) => (

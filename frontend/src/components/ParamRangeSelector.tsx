@@ -54,7 +54,7 @@ export const ParamRangeSelector: FC<ParamRangeSelectorProps> = ({ paramRange, on
   };
 
   return (
-    <div className="flex flex-row border-1 border-gray-300 px-2 rounded-sm">
+    <div className="flex flex-row border-1 border-psu-light px-2 rounded-sm">
       <NumericInput
         label="start"
         value={paramRange.start}
